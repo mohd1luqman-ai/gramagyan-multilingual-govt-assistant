@@ -1,40 +1,23 @@
-# GramaGyan — Multilingual AI-Powered Government Services Assistant
+# GramaGyan — Multilingual Government Services Assistant
 
-## Overview
+A portfolio project exploring multilingual retrieval and accessible public-service interfaces. This repository now includes a standalone offline demonstration of the retrieval layer and browser interface. It uses synthetic help topics, not live eligibility or policy information.
 
-GramaGyan is a full-stack conversational assistant I developed to help people find information about Indian government schemes, welfare programs, eligibility criteria, application procedures, and public services.
+The earlier project description included React, FastAPI, GPT-4o-mini, government web retrieval, mixed-language handling and browser speech. The reference implementation here does not reconstruct those unavailable original files or claim live web/LLM integration.
 
-It retrieves relevant information from configured government portals and web results, then uses GPT-4o-mini to generate context-grounded responses with source references.
+## Run locally
 
-## Features
+```bash
+pip install -r requirements.txt
+uvicorn app:app --reload
+python -m unittest discover -s tests -v
+```
 
-- Supports English, Hindi, Telugu, and Roman Hindi.
-- Handles mixed-language and transliterated queries.
-- Prioritizes government websites and extracts relevant page content.
-- Provides answers with source references.
-- Supports browser-based speech input and spoken responses.
-- Uses in-memory caching, source prioritization, and configurable timeouts.
+Open http://127.0.0.1:8000 and try “agriculture”, “छात्रवृत्ति”, “వ్యవసాయం” or “scholarship kaise”. The UI supports optional browser speech when supported by the device. The API returns matching fixture topics and abstains for unsupported queries.
 
-## How it works
+## Architecture
 
-1. Users submit a typed or spoken question through the React interface.
-2. The FastAPI backend identifies language and mixed-language patterns.
-3. It retrieves relevant content from configured government sources and web results.
-4. GPT-4o-mini generates an answer using the retrieved context.
-5. The interface displays the response and available sources; users can listen to the answer.
+Browser UI → FastAPI /ask → Unicode normalization → keyword/alias ranking → source-labelled synthetic snippets or abstention.
 
-## Technology
+The curated alias dictionary covers English, Hindi, Telugu and Roman Hindi examples; this is limited multilingual retrieval, not full translation or semantic search. The demo answers are short navigation guidance, not authoritative government advice. Consult official sources for real eligibility, deadlines and applications.
 
-- **Frontend:** React.js, JavaScript, HTML, CSS
-- **Backend:** Python, FastAPI, REST APIs
-- **LLM:** OpenAI API, GPT-4o-mini
-- **Retrieval:** Web search, Requests, BeautifulSoup
-- **Speech:** Browser speech recognition and text-to-speech
-
-## Answer quality
-
-Responses are generated from retrieved webpage content and include source references where available. Check the linked source pages for authoritative information. No formal accuracy or performance benchmark results are reported here.
-
-## Security
-
-Keep API keys and other credentials out of the repository. Use environment variables for local configuration.
+No credentials or external services are required. No personal data is requested. The API does not store queries. Browser speech may use the browser vendor's service.
