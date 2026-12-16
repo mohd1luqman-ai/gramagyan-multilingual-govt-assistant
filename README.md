@@ -21,3 +21,7 @@ Browser UI → FastAPI /ask → Unicode normalization → keyword/alias ranking 
 The curated alias dictionary covers English, Hindi, Telugu and Roman Hindi examples; this is limited multilingual retrieval, not full translation or semantic search. The demo answers are short navigation guidance, not authoritative government advice. Consult official sources for real eligibility, deadlines and applications.
 
 No credentials or external services are required. No personal data is requested. The API does not store queries. Browser speech may use the browser vendor's service.
+
+## Bilingual scheme fixture API
+
+`uvicorn gramagyan_app:app` runs the supplied English/Hindi keyword fixture reference. It returns local fixture IDs, not verified official citations. Run `python -m unittest test_scheme_reference -v`. The first offline UI demo remains available via `app.py`.
